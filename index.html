@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudScale SaaS | Responsive Product Pricing Cards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Decorative Background Glows -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="pricing-wrapper">
+        <!-- Header Section -->
+        <header class="pricing-header">
+            <span class="eyebrow-tag">TRANSPARENT PRICING</span>
+            <h1>Plans that scale with your ambition</h1>
+            <p class="subtitle">Start free and upgrade anytime. Save <strong>20%</strong> when you switch to annual billing.</p>
+
+            <!-- Billing Toggle Switch -->
+            <div class="billing-toggle-container" role="group" aria-label="Billing Cycle Toggle">
+                <span class="billing-label active" id="monthly-label">Monthly</span>
+                <label class="switch">
+                    <input type="checkbox" id="billing-toggle" aria-label="Toggle between Monthly and Yearly billing">
+                    <span class="slider"></span>
+                </label>
+                <span class="billing-label" id="yearly-label">
+                    Yearly <span class="discount-pill">Save 20%</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Pricing Cards Grid -->
+        <section class="pricing-grid">
+            <!-- Card 1: Starter -->
+            <article class="pricing-card">
+                <div class="card-header">
+                    <div class="plan-icon starter-icon">🚀</div>
+                    <h2 class="plan-name">Starter</h2>
+                    <p class="plan-desc">Essential tools for solo creators and side projects.</p>
+                </div>
+
+                <div class="price-box">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="19" data-yearly="15">19</span>
+                    <span class="period">/ month</span>
+                </div>
+                <p class="billing-note" data-monthly="Billed monthly" data-yearly="Billed $180 yearly">Billed monthly</p>
+
+                <button class="cta-btn btn-outline" data-plan="Starter">Get Started</button>
+
+                <div class="divider"></div>
+
+                <ul class="feature-list">
+                    <li><span class="check">✓</span> Up to 5 active projects</li>
+                    <li><span class="check">✓</span> 10 GB high-speed cloud storage</li>
+                    <li><span class="check">✓</span> Basic analytics dashboard</li>
+                    <li><span class="check">✓</span> Community & email support</li>
+                    <li class="disabled"><span class="cross">✕</span> Custom domain & SSL</li>
+                </ul>
+            </article>
+
+            <!-- Card 2: Pro (Popular Ribbon) -->
+            <article class="pricing-card featured-card">
+                <div class="ribbon ribbon-popular">
+                    <span>★ MOST POPULAR</span>
+                </div>
+
+                <div class="card-header">
+                    <div class="plan-icon pro-icon">⚡</div>
+                    <h2 class="plan-name">Pro Growth</h2>
+                    <p class="plan-desc">Advanced features for growing startups and teams.</p>
+                </div>
+
+                <div class="price-box">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="49" data-yearly="39">49</span>
+                    <span class="period">/ month</span>
+                </div>
+                <p class="billing-note" data-monthly="Billed monthly" data-yearly="Billed $468 yearly">Billed monthly</p>
+
+                <button class="cta-btn btn-primary" data-plan="Pro Growth">Start 14-Day Free Trial</button>
+
+                <div class="divider"></div>
+
+                <ul class="feature-list">
+                    <li><span class="check">✓</span> Unlimited active projects</li>
+                    <li><span class="check">✓</span> 100 GB NVMe cloud storage</li>
+                    <li><span class="check">✓</span> Real-time AI analytics & reports</li>
+                    <li><span class="check">✓</span> Priority 24/7 live chat support</li>
+                    <li><span class="check">✓</span> Free custom domain & auto SSL</li>
+                </ul>
+            </article>
+
+            <!-- Card 3: Enterprise (Best Value Ribbon) -->
+            <article class="pricing-card">
+                <div class="ribbon ribbon-value">
+                    <span>💎 BEST VALUE</span>
+                </div>
+
+                <div class="card-header">
+                    <div class="plan-icon enterprise-icon">🏢</div>
+                    <h2 class="plan-name">Enterprise</h2>
+                    <p class="plan-desc">Maximum scale, security, and dedicated infrastructure.</p>
+                </div>
+
+                <div class="price-box">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="99" data-yearly="79">99</span>
+                    <span class="period">/ month</span>
+                </div>
+                <p class="billing-note" data-monthly="Billed monthly" data-yearly="Billed $948 yearly">Billed monthly</p>
+
+                <button class="cta-btn btn-outline" data-plan="Enterprise">Choose Enterprise</button>
+
+                <div class="divider"></div>
+
+                <ul class="feature-list">
+                    <li><span class="check">✓</span> Unlimited everything + team seats</li>
+                    <li><span class="check">✓</span> 2 TB dedicated cloud storage</li>
+                    <li><span class="check">✓</span> Custom API & webhook integrations</li>
+                    <li><span class="check">✓</span> Dedicated account manager</li>
+                    <li><span class="check">✓</span> 99.99% Uptime SLA & SSO security</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Interactive Selection Modal / Toast Notification -->
+        <div id="selection-toast" class="toast" aria-live="polite">
+            <span class="toast-icon">🎉</span>
+            <div class="toast-content">
+                <strong id="toast-title">Plan Selected</strong>
+                <p id="toast-desc">You chose the Pro Growth plan.</p>
+            </div>
+            <button id="toast-close" aria-label="Close notification">✕</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
